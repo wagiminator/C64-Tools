@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.C64Assembler</id>
+  <name>C64 Assembler</name>
+  <summary>Write, assemble, run and debug 6502 machine code for the C64</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>Writes machine code for the C64: an editor for 6502 assembly language, an assembler with macros, loops and conditions, and a C64 next to it that runs the program at once. Breakpoints and single steps show what the processor does; a reference explains every instruction, KERNAL routine and register.</p>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.C64Assembler.desktop</launchable>
+  <url type="homepage">https://github.com/wagiminator/C64-Tools</url>
+  <content_rating type="oars-1.1"/>
+  <supports><control>keyboard</control><control>pointing</control></supports>
+  <releases><release version="1.0.0" date="2026-12-20"/></releases>
+</component>

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=SID Player
+GenericName=Music Player
+Comment=Plays C64 music and shows the SID chip at work
+Exec=sidplayer %F
+Icon=io.github.wagiminator.SIDPlayer
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+Keywords=sid;c64;commodore;music;player;chiptune;hvsc;psid;
+StartupWMClass=sidplayer

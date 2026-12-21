@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.C64Emulator</id>
+  <name>C64 Emulator</name>
+  <summary>A Commodore 64 with 1541 drive, datasette, cartridges and a debugger</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>A Commodore 64 with 1541 drive, datasette and cartridges. Programs, disks, tapes and cartridges (PRG, P00, D64, G64, T64, TAP, CRT, ZIP) start by themselves. With a debugger and VICE-style monitor, sprite and character set viewers, WAV recording and a SID ripper that saves the music of a running program as a SID file. Runs on the original C64 ROMs when they are found, otherwise on the free MEGA65 Open ROMs.</p>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.C64Emulator.desktop</launchable>
+  <url type="homepage">https://github.com/wagiminator/C64-Tools</url>
+  <content_rating type="oars-1.1"/>
+  <supports><control>keyboard</control><control>pointing</control></supports>
+  <releases><release version="1.0.0" date="2026-12-20"/></releases>
+</component>

@@ -1,0 +1,50 @@
+# Flatpak build of C64 Emulator: build-flatpak.sh builds and installs it (needs flatpak-builder)
+app-id: io.github.wagiminator.C64Emulator
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+command: c64emulator
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --filesystem=home   # open and save files, drag and drop
+  - --socket=pulseaudio   # sound output
+  - --device=all         # gamepads
+cleanup:
+  - /include
+  - /lib/cmake
+  - /lib/pkgconfig
+  - /share/pkgconfig
+  - /share/doc
+  - '*.a'
+  - '*.la'
+modules:
+  - name: sdl3
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DSDL_SHARED=OFF
+      - -DSDL_STATIC=ON
+      - -DSDL_TESTS=OFF
+      - -DSDL_TEST_LIBRARY=OFF
+      - -DSDL_EXAMPLES=OFF
+    sources:
+      - type: git
+        url: https://github.com/libsdl-org/SDL.git
+        tag: release-3.2.28
+        commit: 7f3ae3d57459e59943a4ecfefc8f6277ec6bf540
+
+  - name: c64emulator
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DPT_FETCH_DEPS=OFF
+    sources:
+      - type: dir
+        path: ../..
+        skip:
+          - build
+          - .flatpak-builder
+          - .flatpak-repo
+          - dist

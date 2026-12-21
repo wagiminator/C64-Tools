@@ -1,0 +1,5 @@
+sources/build/
+sources/build-windows/
+sources/dist/
+sources/.flatpak-builder/
+sources/.flatpak-repo/

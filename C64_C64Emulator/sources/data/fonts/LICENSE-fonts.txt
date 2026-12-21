@@ -1,0 +1,5 @@
+Chivo: Copyright 2019 The Chivo Project Authors (https://github.com/Omnibus-Type/Chivo),
+SIL Open Font License 1.1 (OFL-Chivo.txt). Static instances 400 and 700 of the variable font.
+
+DejaVu Sans / DejaVu Sans Mono (subsets): Copyright (c) 2003 Bitstream, Inc., DejaVu changes are in
+the public domain. Bitstream Vera Fonts license (https://dejavu-fonts.github.io/License.html).

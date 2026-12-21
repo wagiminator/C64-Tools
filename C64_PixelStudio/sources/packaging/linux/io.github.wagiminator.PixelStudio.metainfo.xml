@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.PixelStudio</id>
+  <name>C64 Pixel Studio</name>
+  <summary>Sprites, character sets, tiles, levels and bitmaps for the C64</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>Draws graphics for the C64: sprites, sprite objects made of several sprites and animation frames, character sets, tiles and game levels built from them, and multicolour bitmaps. Pictures can be converted to C64 graphics. Everything is saved in C64 formats for your programs (raw data, SpritePad, Koala, Art Studio, assembler source).</p>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.PixelStudio.desktop</launchable>
+  <url type="homepage">https://github.com/wagiminator/C64-Tools</url>
+  <content_rating type="oars-1.1"/>
+  <supports><control>keyboard</control><control>pointing</control></supports>
+  <releases><release version="1.0.0" date="2026-12-20"/></releases>
+</component>

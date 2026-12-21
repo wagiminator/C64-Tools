@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.CartBuilder</id>
+  <name>C64 Cartridge Builder</name>
+  <summary>C64 programs on a Magic Desk cartridge with a selection menu</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>Puts one or more C64 programs on a Magic Desk cartridge for the 64k/256k or 512k cartridge of the C64 Collection. Several programs get a selection menu with up to 8 pages; a single program starts right away. The result is a BIN file for the EPROM and a CRT file for emulators.</p>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.CartBuilder.desktop</launchable>
+  <url type="homepage">https://github.com/wagiminator/C64-Tools</url>
+  <content_rating type="oars-1.1"/>
+  <supports><control>keyboard</control><control>pointing</control></supports>
+  <releases><release version="1.0.0" date="2026-12-20"/></releases>
+</component>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.D64Viewer</id>
+  <name>C64 Disk Viewer</name>
+  <summary>A picture of every track, sector and bit of a C64 disk image</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>Turns a Commodore 64 disk image (.d64) into a picture of the floppy: every ring is a track, every segment a sector, every stripe a bit. Files, BAM, directory, free sectors and read errors in their own colours; the sectors of a file light up when it is selected. Saves the picture as PNG.</p>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.D64Viewer.desktop</launchable>
+  <url type="homepage">https://github.com/wagiminator/C64-Tools</url>
+  <content_rating type="oars-1.1"/>
+  <supports><control>keyboard</control><control>pointing</control></supports>
+  <releases><release version="1.0.0" date="2026-12-20"/></releases>
+</component>

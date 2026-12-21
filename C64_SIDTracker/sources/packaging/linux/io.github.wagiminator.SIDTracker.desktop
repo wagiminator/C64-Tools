@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=SID Tracker
+GenericName=Music Tracker
+Comment=Compose music for the SID chip of the C64
+Exec=sidtracker %F
+Icon=io.github.wagiminator.SIDTracker
+Terminal=false
+Categories=AudioVideo;Audio;Music;
+Keywords=sid;c64;commodore;tracker;music;chiptune;composer;
+StartupWMClass=sidtracker

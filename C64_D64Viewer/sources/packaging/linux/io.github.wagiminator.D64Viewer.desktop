@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=C64 Disk Viewer
+GenericName=Disk Image Viewer
+Comment=A picture of every track, sector and bit of a C64 disk image
+Exec=d64viewer %F
+Icon=io.github.wagiminator.D64Viewer
+Terminal=false
+Categories=Development;
+Keywords=c64;commodore;d64;disk image;1541;floppy;
+StartupWMClass=d64viewer

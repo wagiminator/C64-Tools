@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.C64Packer</id>
+  <name>C64 Packer</name>
+  <summary>Packs C64 programs with Exomizer or TSCrunch</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>Makes C64 programs smaller: the packed program starts with RUN like before, unpacks itself and starts the original. Exomizer packs smallest, TSCrunch unpacks fastest. Programs can also go on a tape image with a fast loader.</p>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.C64Packer.desktop</launchable>
+  <url type="homepage">https://github.com/wagiminator/C64-Tools</url>
+  <content_rating type="oars-1.1"/>
+  <supports><control>keyboard</control><control>pointing</control></supports>
+  <releases><release version="1.0.0" date="2026-12-20"/></releases>
+</component>

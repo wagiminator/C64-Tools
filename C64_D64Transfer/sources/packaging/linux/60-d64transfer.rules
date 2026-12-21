@@ -1,0 +1,4 @@
+# C64 Disk Transfer: access to its USB devices for every user (also inside the Flatpak and the AppImage)
+# sudo cp 60-d64transfer.rules /etc/udev/rules.d/ && sudo udevadm control --reload && sudo udevadm trigger
+SUBSYSTEM=="usb", ATTRS{idVendor}=="4348", ATTRS{idProduct}=="55e0", MODE="0666", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55e0", MODE="0666", TAG+="uaccess"

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=C64 Emulator
+GenericName=C64 Emulator
+Comment=A Commodore 64 with 1541 drive, datasette, cartridges and a debugger
+Exec=c64emulator %F
+Icon=io.github.wagiminator.C64Emulator
+Terminal=false
+Categories=Game;Emulator;
+Keywords=c64;commodore;emulator;1541;retro;debugger;sid;
+StartupWMClass=c64emulator

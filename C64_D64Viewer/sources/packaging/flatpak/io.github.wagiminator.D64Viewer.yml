@@ -1,0 +1,64 @@
+# Flatpak build of C64 Disk Viewer: build-flatpak.sh builds and installs it (needs flatpak-builder)
+app-id: io.github.wagiminator.D64Viewer
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+command: d64viewer
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --filesystem=home   # open and save files, drag and drop
+cleanup:
+  - /include
+  - /lib/cmake
+  - /lib/pkgconfig
+  - /share/pkgconfig
+  - /share/doc
+  - '*.a'
+  - '*.la'
+modules:
+  - name: sdl3
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DSDL_SHARED=OFF
+      - -DSDL_STATIC=ON
+      - -DSDL_TESTS=OFF
+      - -DSDL_TEST_LIBRARY=OFF
+      - -DSDL_EXAMPLES=OFF
+    sources:
+      - type: git
+        url: https://github.com/libsdl-org/SDL.git
+        tag: release-3.2.28
+        commit: 7f3ae3d57459e59943a4ecfefc8f6277ec6bf540
+
+  - name: blend2d
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBLEND2D_STATIC=ON
+      - -DBLEND2D_TEST=OFF
+      - -DASMJIT_DIR=/run/build/blend2d/asmjit
+    sources:
+      - type: git
+        url: https://github.com/blend2d/blend2d.git
+        commit: 58ca9460b4138af6e793184682e9324e0a8053b2
+      - type: git
+        url: https://github.com/asmjit/asmjit.git
+        commit: c5e044a02494a0f01c2399940b7cd50e59880d67
+        dest: asmjit
+
+  - name: d64viewer
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DPT_FETCH_DEPS=OFF
+    sources:
+      - type: dir
+        path: ../..
+        skip:
+          - build
+          - .flatpak-builder
+          - .flatpak-repo
+          - dist

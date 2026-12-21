@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=C64 Packer
+GenericName=Packer
+Comment=Packs C64 programs with Exomizer or TSCrunch
+Exec=c64packer %F
+Icon=io.github.wagiminator.C64Packer
+Terminal=false
+Categories=Development;
+Keywords=c64;commodore;packer;cruncher;exomizer;tscrunch;tap;
+StartupWMClass=c64packer

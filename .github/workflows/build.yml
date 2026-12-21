@@ -1,0 +1,121 @@
+# Builds the packages of one tool for Linux, Windows and macOS and puts them into <tool>/binaries.
+# Actions -> build -> Run workflow -> enter the tool folder (e.g. C64_C64Emulator, C64_SIDPlayer, C64_SIDTracker, C64_PixelStudio,
+# C64_C64Assembler, C64_C64Packer, C64_D64Viewer, C64_D64Editor, C64_D64Transfer, C64_TapTransfer or C64_CartBuilder).
+# Every tool brings its own build scripts in <tool>/sources/packaging/ci/ (linux.sh, windows.sh, macos.sh),
+# which write their packages into <tool>/sources/dist/.
+name: build
+on:
+  workflow_dispatch:
+    inputs:
+      tool:
+        description: "Tool folder"
+        required: true
+        default: "C64_C64Emulator"
+      commit:
+        description: "Commit the packages into <tool>/binaries"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: build tools and SDL3 headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake ninja-build git pkg-config curl file flatpak flatpak-builder libfuse2t64 \
+            libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxss-dev libxkbcommon-dev libxtst-dev libxfixes-dev \
+            libwayland-dev wayland-protocols libdecor-0-dev libegl-dev libgl-dev \
+            libasound2-dev libpulse-dev libpipewire-0.3-dev libudev-dev libdbus-1-dev libusb-1.0-0-dev
+      - name: AppImage
+        run: NO_FLATPAK=1 sh "${{ inputs.tool }}/sources/packaging/ci/linux.sh"
+      # a failing Flatpak build must not cost the AppImage: the job goes on and uploads what was built
+      # flatpak-builder fetches its sources from the net; a dropped connection is retried (downloads are kept)
+      - name: Flatpak
+        continue-on-error: true
+        run: |
+          for i in 1 2 3; do
+            sh "${{ inputs.tool }}/sources/packaging/flatpak/build-flatpak.sh" && exit 0
+            echo "attempt $i failed, trying again in 30 s"; sleep 30
+          done
+          exit 1
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: linux
+          if-no-files-found: warn
+          path: |
+            ${{ inputs.tool }}/sources/dist/*.AppImage
+            ${{ inputs.tool }}/sources/dist/*.flatpak
+
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v5
+      - name: NSIS
+        shell: pwsh
+        run: if (-not (Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) { choco install nsis -y --no-progress }
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja git zip
+      - name: setup.exe and portable zip
+        run: sh "${{ inputs.tool }}/sources/packaging/ci/windows.sh"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: windows
+          path: |
+            ${{ inputs.tool }}/sources/dist/*.exe
+            ${{ inputs.tool }}/sources/dist/*.zip
+
+  macos:
+    # Apple silicon
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v5
+      - name: app bundle
+        run: sh "${{ inputs.tool }}/sources/packaging/ci/macos.sh"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: macos
+          path: ${{ inputs.tool }}/sources/dist/*.zip
+
+  # puts whatever was built into <tool>/binaries, even if one of the systems failed
+  publish:
+    needs: [linux, windows, macos]
+    if: ${{ always() && inputs.commit }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v7
+        with:
+          path: ${{ inputs.tool }}/binaries
+          merge-multiple: true
+      - name: commit
+        run: |
+          cd "${{ inputs.tool }}/binaries"
+          ls -la
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A .
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "${{ inputs.tool }}: binaries built by GitHub Actions"
+          # several tools may be built at the same time and push one after the other:
+          # fetch what the others pushed meanwhile, put this commit on top and try again
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            echo "push attempt $i failed, trying again in $((i * 10)) s"; sleep $((i * 10))
+          done
+          exit 1

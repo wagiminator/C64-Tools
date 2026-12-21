@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=C64 Assembler
+GenericName=Assembler
+Comment=Write, assemble, run and debug 6502 machine code for the C64
+Exec=c64assembler %F
+Icon=io.github.wagiminator.C64Assembler
+Terminal=false
+Categories=Development;IDE;
+Keywords=c64;commodore;6502;6510;assembler;machine code;debugger;
+StartupWMClass=c64assembler

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.D64Transfer</id>
+  <name>C64 Disk Transfer</name>
+  <summary>Read and write 1541 floppy disks with the DiskBuddy64, DiskMaster64 or DumpMaster64</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>Reads a floppy disk in a 1541 or 1541-II into a D64 image, writes D64 images back to disks, formats disks and shows directories, with the DiskBuddy64, DiskMaster64 or DumpMaster64 adapter of the C64 Collection. Also updates the firmware of the adapters.</p>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.D64Transfer.desktop</launchable>
+  <url type="homepage">https://github.com/wagiminator/C64-Tools</url>
+  <content_rating type="oars-1.1"/>
+  <supports><control>keyboard</control><control>pointing</control></supports>
+  <releases><release version="1.0.0" date="2026-12-20"/></releases>
+</component>

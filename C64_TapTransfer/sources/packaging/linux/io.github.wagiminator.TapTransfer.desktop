@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=C64 Tape Transfer
+GenericName=Tape Transfer
+Comment=Read and write C64 cassettes with the TapeBuddy64, TapeDump64 or DumpMaster64
+Exec=taptransfer %F
+Icon=io.github.wagiminator.TapTransfer
+Terminal=false
+Categories=Development;Electronics;
+Keywords=c64;commodore;datasette;tap;tape;tapebuddy64;tapedump64;dumpmaster64;
+StartupWMClass=taptransfer

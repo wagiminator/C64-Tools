@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=C64 Disk Transfer
+GenericName=Disk Transfer
+Comment=Read and write 1541 floppy disks with the DiskBuddy64, DiskMaster64 or DumpMaster64
+Exec=d64transfer %F
+Icon=io.github.wagiminator.D64Transfer
+Terminal=false
+Categories=Development;Electronics;
+Keywords=c64;commodore;1541;d64;floppy;diskbuddy64;diskmaster64;dumpmaster64;
+StartupWMClass=d64transfer

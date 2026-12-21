@@ -1,0 +1,25 @@
+// Windows resources: program icon, version information and manifest (1 24 = CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST)
+1 ICON "sidtracker.ico"
+1 24 "sidtracker.manifest"
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "wagiminator"
+      VALUE "FileDescription", "SID Tracker"
+      VALUE "FileVersion", "1.0.0"
+      VALUE "ProductName", "SID Tracker"
+      VALUE "ProductVersion", "1.0.0"
+      VALUE "LegalCopyright", "CC-BY-SA 3.0 wagiminator"
+      VALUE "OriginalFilename", "sidtracker.exe"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

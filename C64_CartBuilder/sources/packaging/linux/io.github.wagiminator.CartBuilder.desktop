@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=C64 Cartridge Builder
+GenericName=Cartridge Builder
+Comment=C64 programs on a Magic Desk cartridge with a selection menu
+Exec=cartbuilder %F
+Icon=io.github.wagiminator.CartBuilder
+Terminal=false
+Categories=Development;Electronics;
+Keywords=c64;commodore;cartridge;crt;eprom;magic desk;
+StartupWMClass=cartbuilder

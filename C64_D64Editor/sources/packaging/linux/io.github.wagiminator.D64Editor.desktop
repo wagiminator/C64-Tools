@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=C64 Disk Editor
+GenericName=Disk Image Editor
+Comment=Add, remove and arrange files on C64 disk images
+Exec=d64editor %F
+Icon=io.github.wagiminator.D64Editor
+Terminal=false
+Categories=Development;
+Keywords=c64;commodore;d64;disk image;1541;directory;
+StartupWMClass=d64editor

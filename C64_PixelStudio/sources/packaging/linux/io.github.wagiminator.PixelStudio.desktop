@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=C64 Pixel Studio
+GenericName=Pixel Editor
+Comment=Sprites, character sets, tiles, levels and bitmaps for the C64
+Exec=pixelstudio %F
+Icon=io.github.wagiminator.PixelStudio
+Terminal=false
+Categories=Graphics;2DGraphics;RasterGraphics;
+Keywords=c64;commodore;sprite;charset;pixel art;koala;bitmap;
+StartupWMClass=pixelstudio
