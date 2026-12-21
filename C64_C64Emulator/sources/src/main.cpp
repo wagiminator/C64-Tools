@@ -74,6 +74,7 @@ struct EmulatorTool : app::Tool {
   double barUntil = 0;
   S error, notice; double noticeUntil = 0;
   // test arguments
+  S testFull; int testStep = 0; ImVec2 leaveA, leaveB;   // --fullscreen leave: enters full screen and clicks Leave
   S argOpen, argPanel, argType; int argFrames = 0, argBreak = -1; bool argsDone = false, argStop = false, argRip = false;
   std::vector<S> dropped;
 
@@ -122,6 +123,7 @@ struct EmulatorTool : app::Tool {
     if (a == "--open") { argOpen = v; return true; }
     if (a == "--panel") { argPanel = v; return true; }
     if (a == "--frames") { argFrames = atoi(v.c_str()); return true; }
+    if (a == "--fullscreen") { testFull = v; return true; }
     if (a == "--type") { argType = v; return true; }
     if (a == "--break") { argBreak = (int)strtol(v.c_str(), nullptr, 16); return true; }
     if (a == "--stop") { argStop = v != "0"; return true; }
@@ -568,8 +570,14 @@ struct EmulatorTool : app::Tool {
     step();
     if (running || rec || ripper) app::animate();
     else app::wakeAfter(0.25);
+    if (!testFull.empty()) testFullscreen();
     bool full = app::isFullscreen();
     app::setChrome(!full);
+    if (full && ImGui::IsKeyPressed(ImGuiKey_Escape, false) && !ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopupId | ImGuiPopupFlags_AnyPopupLevel)) {
+      app::toggleFullscreen();       // Escape leaves the full screen (there it is not RUN/STOP)
+      keys.clear(c64.get());
+      return;
+    }
     if (full) { fullscreenView(); globalKeys(); return; }
     bool clicked = ImGui::IsMouseClicked(0);
     screenHit = false;
@@ -672,6 +680,7 @@ struct EmulatorTool : app::Tool {
     }
     if (clickable) {
       ImGui::SetCursorScreenPos(a);
+      ImGui::SetNextItemAllowOverlap();     // buttons drawn later on top of the screen (full screen bar) get the mouse
       ImGui::InvisibleButton("##screen", ImVec2(W, H));
       if (ImGui::IsItemClicked()) { screenFocus = true; }
       if (ImGui::IsItemHovered() && ImGui::IsMouseClicked(0)) screenHit = true;
@@ -738,6 +747,25 @@ struct EmulatorTool : app::Tool {
     if (!notice.empty() && app::now() < noticeUntil) { ImGui::PushTextWrapPos(x0 + w); ImGui::TextColored(app::col4(th.inkSoft), "%s", notice.c_str()); ImGui::PopTextWrapPos(); }
     else notice.clear();
   }
+  // test: full screen on, then a mouse move and a click on Leave (synthetic events, as a user would do)
+  void testFullscreen() {
+    ImGuiIO& io = ImGui::GetIO();
+    testStep++;
+    if (testStep == 2) app::toggleFullscreen();
+    if (testStep == 6) io.AddMousePosEvent(200, 200);          // the mouse moves: the bar appears
+    if (testFull == "escape") {
+      if (testStep == 10) io.AddKeyEvent(ImGuiKey_Escape, true);
+      if (testStep == 12) io.AddKeyEvent(ImGuiKey_Escape, false);
+      if (testStep == 20) fprintf(stderr, "full screen after Escape: %s\n", app::isFullscreen() ? "still on" : "off");
+      return;
+    }
+    if (testFull != "leave" || testStep < 10 || leaveB.x <= 0) return;
+    ImVec2 c((leaveA.x + leaveB.x) / 2, (leaveA.y + leaveB.y) / 2);
+    if (testStep == 10) io.AddMousePosEvent(c.x, c.y);
+    if (testStep == 12) io.AddMouseButtonEvent(0, true);
+    if (testStep == 14) { io.AddMouseButtonEvent(0, false); fprintf(stderr, "clicked Leave at %.0f,%.0f\n", c.x, c.y); }
+    if (testStep == 20) fprintf(stderr, "full screen after the click: %s\n", app::isFullscreen() ? "still on" : "off");
+  }
   void fullscreenView() {
     ImVec2 a = ImGui::GetWindowPos(), sz = ImGui::GetWindowSize();
     bool clicked = ImGui::IsMouseClicked(0);
@@ -749,8 +777,16 @@ struct EmulatorTool : app::Tool {
     ImGuiIO& io = ImGui::GetIO();
     if (io.MouseDelta.x != 0 || io.MouseDelta.y != 0) barUntil = app::now() + 2;
     if (app::now() < barUntil) {
-      ImGui::SetCursorScreenPos(ImVec2(a.x + sz.x - ui::s(260), a.y + ui::s(12)));
+      ImGui::SetCursorScreenPos(ImVec2(a.x + sz.x - ui::s(400), a.y + ui::s(12)));
       ImGui::BeginGroup();
+      // RUN/STOP: in full screen the Escape key leaves the full screen
+      bool down = keys.screenKeys.count("RUN_STOP") > 0;
+      if (down) ImGui::PushStyleColor(ImGuiCol_Button, app::col4(app::theme().accent));
+      ImGui::Button("RUN/STOP");
+      if (down) ImGui::PopStyleColor();
+      if (ImGui::IsItemActivated()) { keys.screenKeys.insert("RUN_STOP"); screenKeyDown["RUN_STOP"] = 5; keys.apply(*c64); }
+      ui::tooltip("The RUN/STOP key of the C64 (Escape leaves the full screen)");
+      ImGui::SameLine();
       if (ui::button(running ? "Pause" : "Resume")) setPaused(running);
       ImGui::SameLine();
       if (ui::button("Reset")) hardReset();
@@ -758,6 +794,8 @@ struct EmulatorTool : app::Tool {
       if (ui::button("Swap port")) swapJoy();
       ImGui::SameLine();
       if (ui::button("Leave")) app::toggleFullscreen();
+      leaveA = ImGui::GetItemRectMin(); leaveB = ImGui::GetItemRectMax();
+      ui::tooltip("Leave the full screen (Escape or F11)");
       ImGui::EndGroup();
       app::wakeAfter(0.5);
     } else ImGui::SetMouseCursor(ImGuiMouseCursor_None);
@@ -1030,7 +1068,8 @@ struct EmulatorTool : app::Tool {
     if (io.KeyCtrl && ImGui::IsKeyPressed(ImGuiKey_F12, false)) { hardReset(); return; }
     if (ImGui::IsKeyPressed(ImGuiKey_Pause, false)) { setPaused(running); return; }
     if (io.KeyCtrl && ImGui::IsKeyPressed(ImGuiKey_V, false)) { pasteText(); io.InputQueueCharacters.resize(0); return; }
-    keys.feed(*c64, { ImGuiKey_F11, ImGuiKey_F12, ImGuiKey_Pause });
+    if (app::isFullscreen()) keys.feed(*c64, { ImGuiKey_F11, ImGuiKey_F12, ImGuiKey_Pause, ImGuiKey_Escape });
+    else keys.feed(*c64, { ImGuiKey_F11, ImGuiKey_F12, ImGuiKey_Pause });
   }
 
   // ---------------------------------------------------------------- status and help
@@ -1049,7 +1088,7 @@ struct EmulatorTool : app::Tool {
              "<b>Keyboard:</b> click the screen, then type: letters, digits and symbols go to the C64 as you see them on your keyboard. "
              "<code>Esc</code> RUN/STOP, <code>Page Up</code> RESTORE, <code>Tab</code> CTRL, <code>Left Alt</code> C=, <code>Home</code> / <code>Shift+Home</code> HOME / CLR, "
              "<code>Backspace</code> / <code>Insert</code> DEL / INST, <code>F1</code>\xE2\x80\xA6<code>F8</code> the function keys, arrow keys the cursor keys (unless they steer the joystick), "
-             "<code>`</code> or <code>_</code> \xE2\x86\x90, <code>^</code> \xE2\x86\x91. <code>Ctrl+F12</code> resets, <code>F11</code> full screen, <code>Ctrl+V</code> types the clipboard.<br><br>"
+             "<code>`</code> or <code>_</code> \xE2\x86\x90, <code>^</code> \xE2\x86\x91. <code>Ctrl+F12</code> resets, <code>F11</code> full screen, <code>Ctrl+V</code> types the clipboard. In full screen <code>Esc</code> (or <code>F11</code>) leaves it; RUN/STOP is then a button in the bar at the top, which appears when the mouse moves.<br><br>"
              "<b>Debugger:</b> stop the C64 at any instruction, step through the code, set breakpoints on addresses, memory reads and writes or raster lines, and look at memory, "
              "the stack and the VIC, CIA and SID registers. The monitor below takes VICE-style commands (type help).<br><br>"
              "<b>Sprites</b> shows the sprites on the screen, also those a game reuses further down (multiplexing), collects every sprite image while you play, and browses all "

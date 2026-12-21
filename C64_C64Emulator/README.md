@@ -42,7 +42,7 @@ Common file names are recognised, such as `kernal-901227-03.bin`, `basic-901226-
 | Toolbar | open, pause, reset, sound, warp, save and load state, paste text, full screen; the panels Debugger, Sprites, Characters and Music |
 | Screen | click it to type on the C64; below it the drive LED, drive and tape status, joystick port and speed, and the special C64 keys |
 
-Keys while the screen has the keyboard: `Esc` RUN/STOP, `Page Up` RESTORE, `Tab` CTRL, `Left Alt` C=, `Home` / `Shift+Home` HOME / CLR, `Backspace` / `Insert` DEL / INST, `F1`…`F8`, `` ` `` or `_` ←, `^` ↑, `Ctrl+F12` reset, `Ctrl+V` types the clipboard, `F11` full screen.
+Keys while the screen has the keyboard: `Esc` RUN/STOP, `Page Up` RESTORE, `Tab` CTRL, `Left Alt` C=, `Home` / `Shift+Home` HOME / CLR, `Backspace` / `Insert` DEL / INST, `F1`…`F8`, `` ` `` or `_` ←, `^` ↑, `Ctrl+F12` reset, `Ctrl+V` types the clipboard, `F11` full screen. In full screen `Esc` or `F11` leaves it; RUN/STOP is then a button in the bar that appears when the mouse moves.
 
 The monitor of the debugger knows `r`, `m`, `i`, `d`, `a`, `>`, `f`, `h`, `c`, `t`, `g`, `x`, `z`, `n`, `ret`, `break`, `watch`, `raster`, `del`, `enable`, `disable`, `bank`, `io`, `history`, `save`, `reset` and `cls` (`help` lists them).
 
